@@ -2,8 +2,9 @@ import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import routerUser from './routes/user.js';
-import routerLogin from './routes/login.js';
-import routerRegister from './routes/register.js';
+import routerLogin from './routes/auth/login.js';
+import routerRegister from './routes/auth/register.js';
+import routerChangePassword from './routes/auth/changePassword.js';
 
 const app = express();
 const PORT = 8080;
@@ -29,6 +30,8 @@ mongoose.connect(
   app.use('/', routerLogin)
 // Đăng ký
   app.use('/', routerRegister)
+// Đổi mật khẩu
+  app.use('/', routerChangePassword)
 
 app.get('/', (req, res) => {
   res.send('Hello World!');

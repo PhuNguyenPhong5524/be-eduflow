@@ -1,5 +1,7 @@
 import userModel from "../models/user.js";
 
+
+// Tạo user mới
 export const createUser = async (req, res) => {
   try {
     const { email, username, password, role} = req.body;
@@ -28,7 +30,7 @@ export const createUser = async (req, res) => {
   }
 };
 
-
+// Lấy tất cả user
 export const getAllUsers = async (req, res) => {
   try {
     const users = await userModel
@@ -46,3 +48,7 @@ export const getAllUsers = async (req, res) => {
     });
   }
 };
+
+
+
+
