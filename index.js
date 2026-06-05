@@ -5,6 +5,9 @@ import routerUser from './routes/user.js';
 import routerLogin from './routes/auth/login.js';
 import routerRegister from './routes/auth/register.js';
 import routerChangePassword from './routes/auth/changePassword.js';
+import routerCategory from './routes/category.js';
+import routerProvider from './routes/provider.js';
+import routerCourse from './routes/course.js';
 
 const app = express();
 const PORT = 8080;
@@ -24,6 +27,7 @@ mongoose.connect(
   });
 
 
+// Auth
 // Tài khoản
   app.use('/', routerUser);
 // Đăng nhập
@@ -32,6 +36,13 @@ mongoose.connect(
   app.use('/', routerRegister)
 // Đổi mật khẩu
   app.use('/', routerChangePassword)
+// Danh mục
+  app.use('/', routerCategory)
+// Nhà cung cấp
+  app.use('/', routerProvider)
+// Khóa học
+  app.use('/', routerCourse)
+  
 
 app.get('/', (req, res) => {
   res.send('Hello World!');
