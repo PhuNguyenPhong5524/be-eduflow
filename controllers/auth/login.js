@@ -36,6 +36,12 @@ export const login = async (req, res) => {
       });
     }
 
+    if (user.isActive === false) {
+      return res.status(403).json({
+        message: "Account is locked"
+      });
+    }
+
     // ✅ access token (ngắn hạn)
     const accessToken = jwt.sign(
       {

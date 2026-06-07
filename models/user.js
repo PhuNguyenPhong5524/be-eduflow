@@ -23,6 +23,10 @@ const userSchema = new mongoose.Schema(
       enum: ["customer", "provider", "admin"],
       default: "customer"
     },
+    isActive: {
+      type: Boolean,
+      default: true
+    },
     refreshToken: {
       type: String,
       default: null
